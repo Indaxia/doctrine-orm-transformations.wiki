@@ -23,7 +23,7 @@ $result = $e->toArray(null, null, $pr);
 ```
 
 ## Other
-It keeps the source original for other Doctrine and non-Doctrine types.
+It keeps the source original for other Doctrine and non-Doctrine types. OTR always works with UTC timezone type.
 
 # Relations
 
