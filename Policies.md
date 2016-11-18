@@ -152,6 +152,26 @@ Note: ITransformable always works in UTC timezone.
 public function format($f)
 ```
 
+### Usage
+**Global:**
+```php
+    /** @Policy\To\FormatDateTime
+     * @ORM\Column(type="datetime") */
+    protected $dt1;
+    
+    /** @Policy\To\FormatDateTime(format="Y_m_d_H_i_s")
+     * @ORM\Column(type="datetime") */
+    protected $dt2;
+```
+
+**Local:**
+```php
+        $policy = (new Policy\To\Auto)->inside([
+            'dt1' => new Policy\To\FormatDateTime,
+            'dt2' => new Policy\To\FormatDateTime(['format' => "Y_m_d_H_i_s"])
+        ]);
+```
+
 ## Policy\To\KeepDateTime
 Don't convert \DateTime to ISO8601 string in ITransformabe::toArray
 
