@@ -2,11 +2,8 @@
 
 ## Policy\Auto
 Combines [Policy\To\Auto](Policies#policytoauto) and [Policy\From\Auto](Policies#policyfromauto) together.
-
 Automatically decides what to store, it typically uses getter/setter of the field.
-
 Global policy: the same behaviour when field isn't specified.
-
 Local policy: overrides and ignores all the global policy parameters. 
 
 
