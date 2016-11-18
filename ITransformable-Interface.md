@@ -5,9 +5,9 @@ ITransformable provides ORM Entity-Array transformation methods.
 namespace Myns;
 
 use Doctrine\ORM\Mapping as ORM;
-use \Indaxia\OTR\ITransformable;
-use \Indaxia\OTR\Traits\Transformable;
-use \Indaxia\OTR\Annotations\Policy;
+use Indaxia\OTR\ITransformable;
+use Indaxia\OTR\Traits\Transformable;
+use Indaxia\OTR\Annotations\Policy;
 
 class MyEntity implements ITransformable {
     use Transformable;
