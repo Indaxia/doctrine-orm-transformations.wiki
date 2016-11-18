@@ -1,8 +1,10 @@
 # General
 
 ## Policy\Auto
+Combines [Policy\To\Auto](Policies#policytoauto) and [Policy\From\Auto](Policies#policyfromauto) together.
 
 ## Policy\Skip
+Combines [Policy\To\Skip](Policies#policytoskip) and [Policy\From\Skip](Policies#policyfromskip) together.
 
 # To
 
