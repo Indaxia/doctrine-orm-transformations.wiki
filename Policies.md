@@ -10,7 +10,7 @@ Global policies are defined in php documentation comments:
   * @Policy\From\Skip */
 protected $propertyName;
 ```
-Global policies has lower priority level than local and the same level as inherited from parent.
+Global policies have lower priority level than local and the same level as inherited from parent.
 
 # Local Policies
 Local policies are defined inside Policy class:
@@ -27,13 +27,33 @@ If you specified a policy for entity and it has 'propagating' option set to true
 /** @ORM\Entity */
 class A implements ITransformable {
     use Transformable;
+
+    /** @ORM\Column(type="datetime") */
+    protected $dt;
+
+    // ...
 }
 
 /** @ORM\Entity */
 class B implements ITransformable {
+    use Transformable;
 
+    protected $a;
+    /** @ORM\OneToOne(targetEntity="A") */
+
+    /** @ORM\Column(type="datetime") */
+    protected $dt;
+
+    // ...
 }
+
+$e = (new B())->setA(new A());
+
+$result = $e->toArray(
+    (new Policy\To\FormatDateTime())->format('Y-m')
+)
 ```
+Here [Policy\To\FormatDateTime](Policies#policytoformatdatetime) will be used for B::dt, passed to B with lower priority and will be used for B::dt.
 
 # General
 
