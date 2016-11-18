@@ -108,6 +108,23 @@ Uses closure to override the default formatting behaviour.
     public function transform(\Closure $handler)
 ```
 
+### Usage
+**Local (only):**
+```php
+$formatted = (new Policy\To\Custom())->format(function($value, $columnType) {
+    return $value * 1000;
+});
+
+$transformed = (new Policy\To\Custom())->transform(function($original, $transformed) {
+    $transformed['value'] = $original->getValue() * 1000;
+    return $transformed;
+});
+
+$nulled = (new Policy\To\Custom())->transform(function($original, $transformed) {
+    return null;
+});
+```
+
 ## Policy\To\FetchPaginate
 Sets the fetch offset and limit for the result collection.
 
