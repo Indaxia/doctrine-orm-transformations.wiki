@@ -33,9 +33,7 @@ use \Indaxia\OTR\ITransformable;
 use \Indaxia\OTR\Traits\Transformable;
 use \Indaxia\OTR\Annotations\Policy;
 
-/**
- * @ORM\Entity
- */
+/** @ORM\Entity */
 class Simple implements ITransformable {
     use Transformable;
     
@@ -52,14 +50,11 @@ class Simple implements ITransformable {
     public function setValue($v) { $this->value = $v; return $this; }
 }
 
-// Output for JSON/XML/YML/... serialized
 $e = (new Simple())->setId(1)->setValue('example');
+$output = $e->toArray(); // Output for JSON/XML/YAML/... serializer
 
-$output = $e->toArray();
-
-
-// Input from JSON/XML/YML/... unserializer
-$input = [
+// Input from JSON/XML/YAML/... serializer
+$input = [ 
     '__meta' => ['class' => 'Simple'],
     'value' => 'example'
 ];
