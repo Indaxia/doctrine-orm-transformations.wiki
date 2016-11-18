@@ -193,7 +193,7 @@ Uses closure to manually parse the field into Entity.
 ```
 
 ### Usage
-**Local:**
+**Local (only):**
 ```php
 (new Policy\From\Custom())->parse(function($value, $propertyName, $e, $em) {
     return (!$e->isAdmin() || $e->isBlocked()); // false = process automaticaly
