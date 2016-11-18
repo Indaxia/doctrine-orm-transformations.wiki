@@ -30,4 +30,6 @@ OTR calls toArray for each sub-Entity or Collection. [Don't forget to create a n
 
 You can paginate your Collection's results using [Policy\To\FetchPaginate](Policies#policytofetchpaginate).
 
-Read [Policies](Policies) for more info how to control your transformations.
+----
+
+Read [Policies](Policies) to get more info how to control your transformations.
