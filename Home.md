@@ -69,5 +69,5 @@ $e->fromArray($input, $entityManager); // Doctrine ORM Entitymanager instance
 ```
 
 # Documentation
-[Indaxia OTR Documentation Reference](Indaxia-OTR-Documentation)
-[Requirements & Restrictions](Requirements-and-Restrictions)
+- [Indaxia OTR Documentation Reference](Indaxia-OTR-Documentation)
+- [Requirements & Restrictions](Requirements-and-Restrictions)
