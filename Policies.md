@@ -1,3 +1,40 @@
+Policies allows you to create sets of rules how to transform your data to and from Entity and sub-Entities.
+There are three types of policies: **Global**, **Local** and **inherited from parent**.
+You can define them depending on the type.
+Note: all the examples use [relative namespaces](ITransformable-Interface#usage).
+
+# Global Policies
+Global policies are defined in php documentation comments:
+```php
+/** @Policy\To\Auto
+  * @Policy\From\Skip */
+protected $propertyName;
+```
+Global policies has lower priority level than local and the same level as inherited from parent.
+
+# Local Policies
+Local policies are defined inside Policy class:
+```php
+$policy = (new Policy\Auto)->inside([
+    'propertyName' => new Policy\To\Skip
+])
+``` 
+Local policies always override global and inherited from parent.
+
+# Inheritance from parent
+If you specified a policy for entity and it has 'propagating' option set to true, it is passed to sub-entities with lower priority:
+```php
+/** @ORM\Entity */
+class A implements ITransformable {
+    use Transformable;
+}
+
+/** @ORM\Entity */
+class B implements ITransformable {
+
+}
+```
+
 # General
 
 ## Policy\Auto
