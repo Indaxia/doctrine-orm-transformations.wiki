@@ -1,11 +1,12 @@
 # Introduction
 This library allows you to transform Doctrine ORM Entities into nested arrays of scalar data types and vise versa.
+It can be used together with JSON, XML, YAML or any serializer/deserializer that supports php nested assoc arrays and scalar types.
 
 It provides flexible policies to format and parse your data and follow different security rules.
 
 ## Features
 - JSON-ready toArray and fromArray Trait (**no need to extend class**);
-- Manipulating fields and **nested** sub-fields using [Policy](https://github.com/ScorpioT1000/doctrine-orm-transformations/blob/master/src/Policy.php) for each one;
+- Manipulating fields and **nested** sub-fields using [Policy](https://github.com/ScorpioT1000/doctrine-orm-transformations/blob/master/src/Annotations/Policy.php) for each one;
 - Supports all Doctrine ORM Column types;
 - Supports JavaScript [ISO8601](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse) format for "date", "time" and "datetime" types;
 - Supports nested **Entities** and **Collections** for all the [Association](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/association-mapping.html) types (be careful with self-referencing);
