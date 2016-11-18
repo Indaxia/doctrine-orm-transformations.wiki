@@ -192,6 +192,14 @@ Uses closure to manually parse the field into Entity.
     public function parse(\Closure $c)
 ```
 
+### Usage
+**Local:**
+```php
+(new Policy\From\Custom())->parse(function($value, $propertyName, $e, $em) {
+    return (!$e->isAdmin() || $e->isBlocked()); // false = process automaticaly
+});
+```
+
 ## Policy\From\DenyNew
 Don't create a new sub-Entity or scalar when it needed, skip instead in ITransformabe::fromArray.
 
