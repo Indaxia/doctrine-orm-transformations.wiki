@@ -5,8 +5,7 @@ Converts Entity and it's references to nested array structure.
 ## datetime, datetimez, date, time
 
 You can format the field using the [Policy\To\FormatDateTime](Policies#policytoformatdatetime)
-
-
+OTR always works with UTC timezone type.
 
 ## simple_array
 This type is converted as any array type with one exception: https://github.com/doctrine/doctrine2/issues/4673
@@ -23,7 +22,7 @@ $result = $e->toArray(null, null, $pr);
 ```
 
 ## Other
-It keeps the source original for other Doctrine and non-Doctrine types. OTR always works with UTC timezone type.
+It keeps the source original for other Doctrine and non-Doctrine types.
 
 # Relations
 
