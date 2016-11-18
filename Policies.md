@@ -3,7 +3,9 @@
 ## Policy\Auto
 Combines [Policy\To\Auto](Policies#policytoauto) and [Policy\From\Auto](Policies#policyfromauto) together.
 Automatically decides what to store, it typically uses getter/setter of the field.
+
 Global policy: the same behaviour when field isn't specified.
+
 Local policy: overrides and ignores all the global policy parameters. 
 
 
@@ -35,10 +37,7 @@ Uses closure to override the default formatting behaviour.
      *      The closure function MUST return a new value that will be placed at the result array.
      * 
      * @return Custom */
-    public function format(\Closure $handler) {
-        $this->format = $handler;
-        return $this;
-    }
+    public function format(\Closure $handler)
     
     /** Sets closure to transform the RELATION (Entity or Collection) field into array.
      * @param \Closure $handler function($original, $transformed)
@@ -47,10 +46,7 @@ Uses closure to override the default formatting behaviour.
      *      The closure function MUST return a new value that will be placed at the result array.
      * 
      * @return Custom */
-    public function transform(\Closure $handler) {
-        $this->transform = $handler;
-        return $this;
-    }    
+    public function transform(\Closure $handler)
 ```
 
 ## Policy\To\FetchPaginate
@@ -68,10 +64,28 @@ It's not inherited from parent's policy (!). Specify inside() to change behaviou
 
 
 ## Policy\To\FormatDateTime
+Formats datetime according to \DateTime::format schema
+
+@see http://php.net/manual/en/function.date.php#refsect1-function.date-parameters
+
+Note: ITransformable always works in UTC timezone.
+
+### Methods
+```php
+/** @return FormatDateTime */
+public function format($f)
+```
 
 ## Policy\To\KeepDateTime
+Don't convert \DateTime to ISO8601 string in ITransformabe::toArray
+
+@see http://www.iso.org/iso/catalogue_detail?csnumber=40874
+
+Note: ITransformable always works in UTC timezone.
+
 
 ## Policy\To\Skip
+Excludes the field from result.
 
 # From
 These policies are used in [ITransformabe::fromArray](fromArray) and ignored in [ITransformabe::toArray](toArray).
@@ -85,12 +99,72 @@ Local policy: overrides and ignores all the global policy parameters.
 
 
 ## Policy\From\Custom
+Uses closure to manually parse the field into Entity.
+
+### Methods
+
+```php
+    /** Sets closure to prove if the field should be changed or skipped.
+     * @param \Closure $c function($value,
+     *                             $propertyName,
+     *                             \Indaxia\OTR\ITransformable $entity,
+     *                             \Doctrine\ORM\EntityManagerInterface $em)
+     *      The closure function MUST return TRUE if the field has been processed
+     *      or FALSE to let OTR process it using Auto policy.
+     *      
+     * @return Custom */
+    public function parse(\Closure $c)
+```
 
 ## Policy\From\DenyNew
+Don't create a new sub-Entity or scalar when it needed, skip instead in ITransformabe::fromArray.
+
+It's applicable to Collection too.
+
+It's applicable to scalar fields: it denies to set the new value if the value is empty.
+
+Note: it won't work with non-nullable numbers. Numbers cannot be "empty". @see DenyUpdate
+
+It's not inherited from parent's policy (!). Specify inside() to change behaviour.
 
 ## Policy\From\DenyUnset
+Don't null the existent sub-Entity or scalars when it needed, skip instead in ITransformabe::fromArray.
+
+It's applicable to Collection too, but it works really slow when "fetch" option is set to "LAZY".
+     Use fetch options "EAGER" or "EXTRA_LAZY" instead.
+
+It's applicable to scalar fields: it denies to clear the value if it is set.
+
+Note: it won't work with non-nullable numbers. Numbers cannot be "empty".
+
+It's not inherited from parent's policy (!). Specify inside() to change behaviour.
+
+Warning: it allows to assign new entities instead of existent. Use Skip to deny any changes.
 
 ## Policy\From\DenyUpdate
+Don't update the existent scalar or sub-Entity when it needed in ITransformabe::fromArray.
+
+It's applicable to scalar fields: it denies to change new value if the value is already set.
+
+It's applicable to numbers even when numbers are 0, 0.0, "0.0" etc.
+
+It's applicable to Collection and Entity relations.
+
+It's not inherited from parent's policy (!). Specify inside() to change behaviour.
+
+Set $allowExternal to true to allow RETRIEVING of external entities from the database.
+
+Set $allowExistent to true to allow UPDATING of external or existent entity.
+
+### Properties
+```php
+    /** Allows updating of any entity from the given source array, regardless of where it retrieved from. */
+    public $allowExistent = false;
+    
+    /** If a new id is specified, it calls $entityManager->getReference()
+      * to retrieve the required entity from the database. */
+    public $allowExternal = false;
+```
 
 ## Policy\From\DenyNewUnset
 Use it to combine [DenyNew](Policies#policyfromdenynew) and [DenyUnset](Policies#policyfromdenyunset).
