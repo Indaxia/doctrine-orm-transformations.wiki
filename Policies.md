@@ -3,10 +3,18 @@
 ## Policy\Auto
 Combines [Policy\To\Auto](Policies#policytoauto) and [Policy\From\Auto](Policies#policyfromauto) together.
 
+Automatically decides what to store, it typically uses getter/setter of the field.
+Global policy: the same behaviour when field isn't specified.
+Local policy: overrides and ignores all the global policy parameters. 
+
+
 ## Policy\Skip
 Combines [Policy\To\Skip](Policies#policytoskip) and [Policy\From\Skip](Policies#policyfromskip) together.
 
+Skips the field in both ITransformabe::fromArray and ITransformabe::toArray.
+
 # To
+These policies are used in [ITransformabe::toArray](toArray) and ignored in ITransformabe::fromArray(fromArray).
 
 ## Policy\To\Auto
 
@@ -21,6 +29,7 @@ Combines [Policy\To\Skip](Policies#policytoskip) and [Policy\From\Skip](Policies
 ## Policy\To\Skip
 
 # From
+These policies are used in [ITransformabe::fromArray](fromArray) and ignored in ITransformabe::toArray(toArray).
 
 ## Policy\From\Auto
 
