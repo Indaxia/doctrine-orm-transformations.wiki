@@ -29,15 +29,15 @@
 ## Policy\From\DenyUpdate
 
 ## Policy\From\DenyNewUnset
-Use it to combine [DenyNew](Policies#Policy\From\DenyNew) and [DenyUnset](Policies#Policy\From\DenyUnset).
+Use it to combine [DenyNew](Policies#PolicyFromDenyNew) and [DenyUnset](Policies#PolicyFromDenyUnset).
 Keep in mind that DenyFrom policies are not merged automatically.
 
 ## Policy\From\DenyNewUpdate
-Use it to combine [DenyNew](Policies#Policy\From\DenyNew) and [DenyUpdate](Policies#Policy\From\DenyUpdate).
+Use it to combine [DenyNew](Policies#PolicyFromDenyNew) and [DenyUpdate](Policies#PolicyFromDenyUpdate).
 Keep in mind that DenyFrom policies are not merged automatically.
 
 ## Policy\From\DenyUnsetUpdate
-Use it to combine [DenyUnset](Policies#Policy\From\DenyUnset) and [DenyUpdate](Policies#Policy\From\DenyUpdate).
+Use it to combine [DenyUnset](Policies#PolicyFromDenyUnset) and [DenyUpdate](Policies#PolicyFromDenyUpdate).
 Keep in mind that DenyFrom policies are not merged automatically.
 
 ## Policy\From\Skip
