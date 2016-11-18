@@ -88,3 +88,22 @@ $e->fromArray($input, $entityManager);
 ```
 
 [ITransformable::fromArray Documentation](fromArray)
+
+# toArrays
+### Definition
+```php
+    /** Applies toArray to multiple entities.
+     * @param array $entities array of entities
+     * @param array $policy
+     * @param Reader $ar for internal recursive purposes
+     * @param PolicyResolver $pr for internal recursive purposes
+     * @return array
+     * @see ITransformable::toArray */
+    public static function toArrays(
+        array $entities,
+        Policy\Interfaces\Policy $policy = null,
+        Reader $ar = null,
+        PolicyResolver $pr = null
+    );
+```
+OTR uses Doctrine CachedReader by default to improve multiple transformations performance.
