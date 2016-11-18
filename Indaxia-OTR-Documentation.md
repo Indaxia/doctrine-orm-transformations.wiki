@@ -2,6 +2,4 @@
  * [toArray](toArray)
  * [fromArray](fromArray)
 * [Policies](Policies)
- * [to](to)
- * [from](from)
 * [Requirements and Restrictions](Requirements-and-Restrictions)
