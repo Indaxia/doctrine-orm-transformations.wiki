@@ -107,3 +107,12 @@ $e->fromArray($input, $entityManager);
     );
 ```
 OTR uses Doctrine CachedReader by default to improve multiple transformations performance.
+
+### Usage
+```php
+$entityManager; // Doctrine EntityManager reference
+
+$entities = $entityManager->getRepository('Myns\MyEntity')->findAll();
+
+$results = Transformable::toArrays($entities);
+```
