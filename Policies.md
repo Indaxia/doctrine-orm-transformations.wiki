@@ -55,6 +55,8 @@ $result = $e->toArray(
 ```
 Here [Policy\To\FormatDateTime](Policies#policytoformatdatetime) will be used for B::dt, passed to B with lower priority and will be used for B::dt.
 
+But if Policy's 'propagating' option is set to false, a new Auto policy with lower priority will be passed.
+
 # General
 
 ## Policy\Auto
