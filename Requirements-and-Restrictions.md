@@ -1,7 +1,6 @@
 # Requirements
 - PHP version 5.4+
 - Doctrine ORM 2.5+
-- 
 
 # Restrictions
 - Won't work with SimpleAnnotationDriver due to internal namespace structure;
