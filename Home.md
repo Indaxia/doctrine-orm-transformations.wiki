@@ -27,7 +27,8 @@ then
 ```
 # Usage
 ```php
-<?php
+namespace Myns;
+
 use Doctrine\ORM\Mapping as ORM;
 use \Indaxia\OTR\ITransformable;
 use \Indaxia\OTR\Traits\Transformable;
@@ -52,10 +53,17 @@ class Simple implements ITransformable {
 
 $e = (new Simple())->setId(1)->setValue('example');
 $output = $e->toArray(); // Output for JSON/XML/YAML/... serializer
+/* $output equals to
+[ 
+    '__meta' => ['class' => 'Myns\Simple'],
+    'id' => 1,
+    'value' => 'example'
+]
+*/
 
 // Input from JSON/XML/YAML/... serializer
 $input = [ 
-    '__meta' => ['class' => 'Simple'],
+    '__meta' => ['class' => 'Myns\Simple'],
     'value' => 'example'
 ];
 
