@@ -11,10 +11,10 @@ Local policy: overrides and ignores all the global policy parameters.
 ## Policy\Skip
 Combines [Policy\To\Skip](Policies#policytoskip) and [Policy\From\Skip](Policies#policyfromskip) together.
 
-Skips the field in both ITransformabe::fromArray and ITransformabe::toArray.
+Skips the field in both [ITransformabe::fromArray](fromArray) and [ITransformabe::toArray](toArray).
 
 # To
-These policies are used in [ITransformabe::toArray](toArray) and ignored in ITransformabe::fromArray(fromArray).
+These policies are used in [ITransformabe::toArray](toArray) and ignored in [ITransformabe::fromArray](fromArray).
 
 ## Policy\To\Auto
 
@@ -29,7 +29,7 @@ These policies are used in [ITransformabe::toArray](toArray) and ignored in ITra
 ## Policy\To\Skip
 
 # From
-These policies are used in [ITransformabe::fromArray](fromArray) and ignored in ITransformabe::toArray(toArray).
+These policies are used in [ITransformabe::fromArray](fromArray) and ignored in [ITransformabe::toArray](toArray).
 
 ## Policy\From\Auto
 
