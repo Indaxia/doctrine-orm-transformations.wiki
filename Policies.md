@@ -1,8 +1,10 @@
-# Policy\Auto
+# General
 
-# Policy\Skip
+## Policy\Auto
 
-# Policy\To\...
+## Policy\Skip
+
+# To
 
 ## Policy\To\Auto
 
@@ -16,7 +18,7 @@
 
 ## Policy\To\Skip
 
-# Policy\From\...
+# From
 
 ## Policy\From\Auto
 
