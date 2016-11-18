@@ -1,5 +1,6 @@
 * [ITransformable Interface Usage](ITransformable-Interface)
  * [toArray](toArray)
  * [fromArray](fromArray)
+ * [toArrays](ITransformable-Interface#toarrays)
 * [Policies](Policies)
 * [Requirements and Restrictions](Requirements-and-Restrictions)
