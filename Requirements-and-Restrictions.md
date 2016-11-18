@@ -8,4 +8,4 @@
 - Collection cannot contain duplicates of the same Entity, it leads to undefined behavior;
 - Read acessor method (getter) for Entity identifier is hardcoded to `'get'.ucfirst($idField)` where $idField is the identifier property name;
 - Any timezone is converted to UTC and vise versa;
-- Any datetime for ITransformable::fromArray must be in [JavaScript ISO8601 format](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString), a [PHP DateTime object](http://php.net/class.datetime) or null (if the column has nullable flag);
+- Any date and/or time type for ITransformable::fromArray must be in [JavaScript ISO8601 format](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString), a [PHP DateTime object](http://php.net/class.datetime) or null (if the column has nullable flag);
