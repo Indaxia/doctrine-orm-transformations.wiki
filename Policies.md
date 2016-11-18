@@ -10,7 +10,7 @@ Global policies are defined in php documentation comments:
   * @Policy\From\Skip */
 protected $propertyName;
 ```
-Global policies have lower priority level than local and the same level as inherited from parent.
+Global policies have lower priority level than local and same level as inherited from parent.
 
 # Local Policies
 Local policies are defined inside Policy class:
@@ -19,10 +19,10 @@ $policy = (new Policy\Auto)->inside([
     'propertyName' => new Policy\To\Skip
 ])
 ``` 
-Local policies always override global and inherited from parent.
+**Local policies always override global and inherited from parent if specified.**
 
 # Inheritance from parent
-If you specified a policy for entity and it has 'propagating' option set to true, it is passed to sub-entities with lower priority:
+If you specify a policy for entity and it has 'propagating' option set to true, it is passed to sub-entities with lower priority:
 ```php
 /** @ORM\Entity */
 class A implements ITransformable {
