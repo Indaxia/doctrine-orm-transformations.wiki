@@ -62,6 +62,8 @@ If the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policy
 
 After all (for any case) it checks if the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExistent** property set to true or it's not an instance of DenyUpdateFrom OTR calls 'fromArray' method of this entity.
 
+It passes property's policy if it's not an instance of [Policy\Interfaces\PolicyFrom](Policies#from), otherwise it creates a new [Policy\From\Auto](Policies#policyfromauto).
+
 ### Unsetting
 
 If the value is null, OTR checks if the poilicy is not an instance of [Policy\Interfaces\DenyUnsetFrom](Policies#policyfromdenyunset) and sets the property to null.
@@ -82,7 +84,9 @@ It passes property's policy if it's not an instance of [Policy\Interfaces\Policy
 After that the entity is placed at the new collection instance.
 
 ### Existent Internal
-OTR check if the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExistent** property set to true or it's not an instance of DenyUpdateFrom and calls 'fromArray' method of this entity.
+OTR checks if the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExistent** property set to true or it's not an instance of DenyUpdateFrom and calls 'fromArray' method of this entity.
+
+It passes property's policy if it's not an instance of [Policy\Interfaces\PolicyFrom](Policies#from), otherwise it creates a new [Policy\From\Auto](Policies#policyfromauto).
 
 After all it adds the entity to the new collection instance.
 
@@ -90,6 +94,8 @@ After all it adds the entity to the new collection instance.
 If the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExternal** property set to true or it's not an instance of DenyUpdateFrom, OTR uses $entityManager->getReference() to find the entity.
 
 OTR check if the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExistent** property set to true or it's not an instance of DenyUpdateFrom and calls 'fromArray' method of this entity.
+
+It passes property's policy if it's not an instance of [Policy\Interfaces\PolicyFrom](Policies#from), otherwise it creates a new [Policy\From\Auto](Policies#policyfromauto).
 
 After all it adds the entity to the new collection instance.
 
