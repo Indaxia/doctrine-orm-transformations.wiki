@@ -2,4 +2,5 @@
  * [toArray](toArray) (also [toArrays](ITransformable-Interface#toarrays))
  * [fromArray](fromArray)
 * [Policies](Policies)
+* [Profiling & Debugging](Debugging)
 * [Requirements and Restrictions](Requirements-and-Restrictions)
