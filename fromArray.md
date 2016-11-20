@@ -5,7 +5,7 @@ OTR checks scalar type and sets the property to it's value using write accessor 
 
 ## datetime, datetimez, date, time
 Any date and/or time type must be in [JavaScript ISO8601 format](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString), a [PHP DateTime object](http://php.net/class.datetime) or null (if the column has nullable flag);
-Example: `"2099-12-31 23:59:59"`
+Example: `"2099-12-31T23:59:59.000Z"`
 
 ## array
 When using 'array' ORM type it throws Exceptions\FromArrayException to avoid [CVE-2015-0231](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-0231) exploit.
