@@ -35,3 +35,42 @@ $result = $e->fromArray($data, $entityManger, null, null, $pr);
 
 ## blob
 OTR reads BLOB type as stream. It creates a new stream using fopen('php://memory','r+') if the input is a string.
+
+## float
+OTR uses `is_integer($v) || is_double($v)` expression to check the value before setting.
+
+# Relations
+
+## Entity (OneToOne, ManyToOne)
+
+Here are 3 cases:
+- **Non-existent**: Source array contains identifier (determined from 'referencedColumnName' of the doctrine annotation)
+- **Existent**: Source array doesn't contain identifier
+- **Unsetting**: Target value is null
+
+### Non-existent
+OTR creates a new entity using it's constructor and calls 'fromArray' method of this entity.
+
+It passes property's policy if it's not an instance of [Policy\Interfaces\PolicyFrom](Policies#from), otherwise it creates a new [Policy\From\Auto](Policies#policyfromauto).
+
+### Existent
+OTR compares old and new Entity identifiers.
+
+If the entity ids are **not equal** it checks for the policy.
+
+If the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExternal** property set to true or it's not an instance of DenyUpdateFrom, OTR uses $entityManager->getReference() to find the entity and set the property to it's value.
+
+After all (for any case) it checks if the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExistent** property set to true or it's not an instance of DenyUpdateFrom OTR calls 'fromArray' method of this entity.
+
+### Unsetting
+
+If the value is null, OTR checks if the poilicy is not an instance of [Policy\Interfaces\DenyUnsetFrom](Policies#policyfromdenyunset) and sets the property to null.
+
+## Collection (OneToMany, ManyToMany)
+
+Here are 4 cases:
+- **Non-existent**: One of sub-arrays contains identifier (determined from 'referencedColumnName' of the doctrine annotation)
+- **Internal Existent**: One of sub-arrays contains identifier of one of the existing entities in the current collection
+- **External Existent**: One of sub-arrays contains identifier of one of extenal entities, not containing in current collection
+- **Unsetting**: Target value is null
+
