@@ -1,4 +1,4 @@
-OTR provides **PolicyResolverProfiler** class to retrieve info about timing and policy resolution including prioricy and nesting.
+OTR provides **PolicyResolverProfiler** class to retrieve info about timing and policy resolution including priority and policy nesting.
 
 Specify PolicyResolverProfiler::PRIORITY_DETAILS to get all policies and their priorities of each property.
 
