@@ -49,7 +49,7 @@ Here are 3 cases:
 - **Unsetting**: Target value is null
 
 ### Non-existent
-OTR creates a new entity using it's constructor and calls 'fromArray' method of this entity.
+OTR checks if the poilicy is not an instance of [Policy\Interfaces\DenyNewFrom](Policies#policyfromdenynew), then creates a new entity using it's constructor and calls 'fromArray' method of this entity.
 
 It passes property's policy if it's not an instance of [Policy\Interfaces\PolicyFrom](Policies#from), otherwise it creates a new [Policy\From\Auto](Policies#policyfromauto).
 
@@ -74,3 +74,29 @@ Here are 4 cases:
 - **External Existent**: One of sub-arrays contains identifier of one of extenal entities, not containing in current collection
 - **Unsetting**: Target value is null
 
+### Non-existent
+OTR checks if the poilicy is not an instance of [Policy\Interfaces\DenyNewFrom](Policies#policyfromdenynew), then creates a new entity using it's constructor and calls 'fromArray' method of this entity.
+
+It passes property's policy if it's not an instance of [Policy\Interfaces\PolicyFrom](Policies#from), otherwise it creates a new [Policy\From\Auto](Policies#policyfromauto).
+
+After that the entity is placed at the new collection instance.
+
+### Existent Internal
+OTR check if the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExistent** property set to true or it's not an instance of DenyUpdateFrom and calls 'fromArray' method of this entity.
+
+After all it adds the entity to the new collection instance.
+
+## Existent External
+If the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExternal** property set to true or it's not an instance of DenyUpdateFrom, OTR uses $entityManager->getReference() to find the entity.
+
+OTR check if the poilicy is instance of [Policy\Interfaces\DenyUpdateFrom](Policies#policyfromdenyupdate) and it's **allowExistent** property set to true or it's not an instance of DenyUpdateFrom and calls 'fromArray' method of this entity.
+
+After all it adds the entity to the new collection instance.
+
+## Unsetting
+If current collection contains some entities not existing in the new collection instance, it checks if the poilicy is an instance of [Policy\Interfaces\DenyUnsetFrom](Policies#policyfromdenyunset). If so, OTR adds the rest to the end of collection.
+
+
+----
+
+Read [Policies](Policies) to get more info how to control your transformations.
