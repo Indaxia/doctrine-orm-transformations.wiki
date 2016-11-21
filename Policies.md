@@ -1,4 +1,4 @@
-Policies allows you to create sets of rules how to transform your data to and from Entity and sub-Entities.
+Policies allow you to create sets of rules how to transform your data to and from Entity and sub-Entities.
 There are three types of policies: **Global**, **Local** and **inherited from parent**.
 You can define them depending on the type.
 Note: all the examples use [relative namespaces](ITransformable-Interface#usage).
