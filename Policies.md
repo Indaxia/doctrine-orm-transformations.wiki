@@ -286,3 +286,4 @@ Use it to combine [DenyUnset](Policies#policyfromdenyunset) and [DenyUpdate](Pol
 Keep in mind that DenyFrom policies are not merged automatically.
 
 ## Policy\From\Skip
+Skips the field from parsing.
