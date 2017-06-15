@@ -38,8 +38,8 @@ class A implements ITransformable {
 class B implements ITransformable {
     use Transformable;
 
-    protected $a;
     /** @ORM\OneToOne(targetEntity="A") */
+    protected $a;
 
     /** @ORM\Column(type="datetime") */
     protected $dt;
